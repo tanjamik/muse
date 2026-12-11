@@ -2,7 +2,10 @@
 title: muse
 tagline: notes on feeling, reading and seeing
 description: A personal journal of short notes, poems, essays, reading notes and images.
-author: your name
+author: tanjamik
+
+url: https://tanjamik.github.io
+baseurl: /muse
 # -----------------------------------
 
 markdown: kramdown

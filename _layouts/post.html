@@ -2,6 +2,7 @@
 layout: default
 ---
 {% assign k = page.type | default: 'short' %}
+{% assign img_from = 'src="/images/' %}{% assign img_to = 'src="' | append: site.baseurl | append: '/images/' %}
 {% assign words = content | strip_html | number_of_words %}
 <article class="post kind-{{ k }}">
   <header class="post-head wrap narrow">
@@ -15,7 +16,7 @@ layout: default
   </header>
   {% if page.cover %}<figure class="cover wrap"><img src="{{ page.cover | relative_url }}" alt=""></figure>{% endif %}
   <div class="prose wrap narrow">
-    {{ content }}
+    {{ content | replace: img_from, img_to }}
   </div>
   {% if page.date %}<nav class="pager wrap narrow">
     {% if page.previous %}<a class="prev" href="{{ page.previous.url | relative_url }}"><small>Older</small>{{ page.previous.title }}</a>{% else %}<span></span>{% endif %}
