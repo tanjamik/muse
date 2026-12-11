@@ -1,0 +1,28 @@
+---
+layout: default
+---
+<section class="masthead wrap">
+  <h1 class="mast-title">{{ site.title }}</h1>
+  <p class="mast-tag">{{ site.tagline }}</p>
+</section>
+
+{% assign latest = site.posts.first %}
+{% if latest %}
+{% assign lk = latest.type | default: 'short' %}
+<section class="wrap feature">
+  <a class="feature-card" href="{{ latest.url | relative_url }}">
+    <p class="post-meta"><span class="kind k-{{ lk }}">{{ lk }}</span><time>{{ latest.date | date: "%-d %B %Y" }}</time><span>Latest</span></p>
+    <h2>{{ latest.title }}</h2>
+    <p class="feature-ex">{% if latest.description %}{{ latest.description }}{% else %}{{ latest.excerpt | strip_html | normalize_whitespace | truncatewords: 48 }}{% endif %}</p>
+    <span class="more">Read →</span>
+  </a>
+</section>
+{% endif %}
+
+<section class="wrap recent">
+  <h2 class="section-label">Everything</h2>
+  <ul class="entries">
+    {% for post in site.posts offset: 1 %}{% include entry.html post=post %}{% endfor %}
+  </ul>
+  {% if site.posts.size < 2 %}<p class="empty">More soon.</p>{% endif %}
+</section>

@@ -1,0 +1,18 @@
+---
+layout: default
+---
+<section class="wrap list-page">
+  <header class="list-head">
+    <h1>{{ page.title }}</h1>
+    {% if page.intro %}<p>{{ page.intro }}</p>{% endif %}
+  </header>
+  {% assign items = site.posts | where_exp: "p", "p.type == page.kind" %}
+  {% if page.kind == 'short' %}{% assign untyped = site.posts | where_exp: "p", "p.type == nil" %}{% assign items = items | concat: untyped | sort: "date" | reverse %}{% endif %}
+  {% if items.size > 0 %}
+  <ul class="entries">
+    {% for post in items %}{% include entry.html post=post %}{% endfor %}
+  </ul>
+  {% else %}
+  <p class="empty">Nothing here yet.</p>
+  {% endif %}
+</section>

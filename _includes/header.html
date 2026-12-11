@@ -1,0 +1,13 @@
+<header class="site-head">
+  <div class="wrap head-row">
+    <a class="brand" href="{{ '/' | relative_url }}">{{ site.title }}</a>
+    <nav class="nav">
+      <a href="{{ '/poems/' | relative_url }}"{% if page.kind == 'poem' %} class="on"{% endif %}>Poems</a>
+      <a href="{{ '/essays/' | relative_url }}"{% if page.kind == 'essay' %} class="on"{% endif %}>Essays</a>
+      <a href="{{ '/notes/' | relative_url }}"{% if page.kind == 'short' %} class="on"{% endif %}>Notes</a>
+      <a href="{{ '/reading/' | relative_url }}"{% if page.kind == 'reading' %} class="on"{% endif %}>Reading</a>
+      <a href="{{ '/pictures/' | relative_url }}"{% if page.kind == 'image' %} class="on"{% endif %}>Pictures</a>
+      <a href="{{ '/about/' | relative_url }}"{% if page.url == '/about/' %} class="on"{% endif %}>About</a>
+    </nav>
+  </div>
+</header>

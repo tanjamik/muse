@@ -1,0 +1,11 @@
+{% assign k = include.post.type | default: 'short' %}
+<li class="entry">
+  <a href="{{ include.post.url | relative_url }}">
+    <time datetime="{{ include.post.date | date_to_xmlschema }}">{{ include.post.date | date: "%-d %b %Y" }}</time>
+    <span class="e-main">
+      <span class="e-title">{{ include.post.title }}</span>
+      <span class="e-ex">{% if include.post.description %}{{ include.post.description }}{% else %}{{ include.post.excerpt | strip_html | normalize_whitespace | truncatewords: 22 }}{% endif %}</span>
+    </span>
+    <span class="kind k-{{ k }}">{{ k }}</span>
+  </a>
+</li>

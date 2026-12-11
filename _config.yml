@@ -1,0 +1,26 @@
+# ---- change these to your own ----
+title: muse
+tagline: notes on feeling, reading and seeing
+description: A personal journal of short notes, poems, essays, reading notes and images.
+author: your name
+# -----------------------------------
+
+markdown: kramdown
+kramdown:
+  input: GFM
+  hard_wrap: true          # every new line you type stays a new line
+  parse_block_html: true
+
+permalink: /:year/:month/:title/
+
+plugins:
+  - jekyll-feed            # gives you /feed.xml so people can follow
+  - jekyll-seo-tag         # nice previews when you share a link
+
+exclude:
+  - HOW-TO.md
+  - README.md
+
+defaults:
+  - scope: { path: "", type: posts }
+    values: { layout: post }
