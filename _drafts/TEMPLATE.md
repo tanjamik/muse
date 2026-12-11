@@ -11,9 +11,10 @@ Every new line stays a new line.
 > A line from something you're reading.
 
 <details markdown="1">
-<summary>A toggle (click to open)</summary>
+<summary markdown="span">A toggle (click to open)</summary>
 
 What's hidden inside.
+
 </details>
 
 ![](/images/your-picture.jpg)

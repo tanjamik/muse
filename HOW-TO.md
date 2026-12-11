@@ -22,9 +22,10 @@ Each one gets its own page in the menu. Leave `type` out and it counts as `short
 ## Toggle
 ```
 <details markdown="1">
-<summary>Title of the toggle</summary>
+<summary markdown="span">Title of the toggle</summary>
 
 What's inside.
+
 </details>
 ```
 
